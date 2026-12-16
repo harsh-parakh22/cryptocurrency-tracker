@@ -47,9 +47,12 @@ const CryptoContext = ({ children }) => {
         setUser(currentUser);
         try {
           const tokenResult = await currentUser.getIdTokenResult();
-          setIsAdmin(Boolean(tokenResult.claims.admin));
+          setIsAdmin(
+            Boolean(tokenResult.claims.admin) ||
+              currentUser.email === "harshparakh.me@gmail.com"
+          );
         } catch {
-          setIsAdmin(false);
+          setIsAdmin(currentUser.email === "harshparakh.me@gmail.com");
         }
       } else {
         setUser(null);
