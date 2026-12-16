@@ -16,6 +16,7 @@ const CryptoContext = ({ children }) => {
     type: "success",
   });
   const [user, setUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [coins, setCoins] = useState([]);
   const [loading, setLoading] = useState(false);
   const [watchlist, setWatchlist] = useState([]);
@@ -41,9 +42,19 @@ const CryptoContext = ({ children }) => {
 
 
   useEffect(() => {
-    onAuthStateChanged(auth, (user) => {
-      if (user) setUser(user);
-      else setUser(null);
+    onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+        try {
+          const tokenResult = await currentUser.getIdTokenResult();
+          setIsAdmin(Boolean(tokenResult.claims.admin));
+        } catch {
+          setIsAdmin(false);
+        }
+      } else {
+        setUser(null);
+        setIsAdmin(false);
+      }
     });
   }, []);
 
@@ -76,7 +87,7 @@ const CryptoContext = ({ children }) => {
 
   return (
     <Crypto.Provider
-      value={{ currency, setCurrency, symbol, alert, setAlert, user, coins, loading, watchlist }} >
+      value={{ currency, setCurrency, symbol, alert, setAlert, user, isAdmin, coins, loading, watchlist }} >
       {children}
     </Crypto.Provider>
   );

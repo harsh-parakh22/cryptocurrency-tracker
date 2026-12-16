@@ -15,7 +15,6 @@ import { useHistory } from "react-router-dom";
 import { CryptoState } from "../CryptoContext";
 import AuthModal from "./Authentication/AuthModal";
 import UserSidebar from "./Authentication/UserSidebar";
-import AdminAuthModal from "./Authentication/Admin/AdminAuthModal";
 import { Link } from "react-scroll";
 
 const useStyles = makeStyles((theme) => ({
@@ -108,8 +107,7 @@ const Header = () => {
               <MenuItem value={"ZAR"}>ZAR</MenuItem>
             </Select>{" "}
             &nbsp; &nbsp;
-            {user ? <UserSidebar /> : <AuthModal />} &nbsp; &nbsp;
-            <AdminAuthModal />
+            {user ? <UserSidebar /> : <AuthModal />}
           </Toolbar>
         </Container>
       </AppBar>

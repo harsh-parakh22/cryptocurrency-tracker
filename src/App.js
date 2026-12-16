@@ -23,7 +23,7 @@ const useStyles = makeStyles({
 
 function App() {
   const classes = useStyles();
-  const { user } = CryptoState();
+  const { user, isAdmin } = CryptoState();
 
   return (
     <BrowserRouter>
@@ -40,7 +40,7 @@ function App() {
           <Route
             path="/adminDashboard"
             exact
-            render={() => (user ? <Dashboard /> : <Redirect to="/" />)}
+            render={() => (user && isAdmin ? <Dashboard /> : <Redirect to="/" />)}
           />
           <Redirect to="/" />
         </Switch>
